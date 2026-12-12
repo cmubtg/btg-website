@@ -444,6 +444,10 @@ html {
   margin-top: 0.75rem;
 }
 
+.exec-grid-five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
 .exec-grid-center {
   justify-content: center;
   grid-template-columns: repeat(auto-fit, minmax(0, calc((100% - 3.75rem) / 4)));
