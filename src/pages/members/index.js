@@ -36,7 +36,8 @@ const PRODHACKS = [
   { name: "Minh Do", role: "Head of ProdHacks" },
   { name: "Amy Cha", role: "ProdHacks Design Chair" },
   { name: "Sadhil Mehta", role: "ProdHacks Events Chair" },
-  { name: "Zhiyuan Guo Liau", role: "ProdHacks Sponsorship Chair" },
+  { name: "Ananya Pamal", role: "ProdHacks Chair" },
+  { name: "Jayden Lee", role: "ProdHacks Chair" },
 ];
 
 const OUTREACH_ROW = [
@@ -89,9 +90,11 @@ function ExecCard({ person, members }) {
   );
 }
 
-function PersonRow({ people, members, centered }) {
+function PersonRow({ people, members, centered, gridClass }) {
   return (
-    <div className={centered ? "exec-grid exec-grid-center" : "exec-grid"}>
+    <div
+      className={`exec-grid${centered ? " exec-grid-center" : ""}${gridClass ? ` ${gridClass}` : ""}`}
+    >
       {people.map((person) => (
         <ExecCard
           key={`${person.name}-${person.role}`}
@@ -103,11 +106,16 @@ function PersonRow({ people, members, centered }) {
   );
 }
 
-function ShoutOutSection({ title, people, members, centered }) {
+function ShoutOutSection({ title, people, members, centered, gridClass }) {
   return (
     <div className={centered ? "pt-1 mt-5 exec-section-center" : "pt-1 mt-5"}>
       <h3>{title}</h3>
-      <PersonRow people={people} members={members} centered={centered} />
+      <PersonRow
+        people={people}
+        members={members}
+        centered={centered}
+        gridClass={gridClass}
+      />
     </div>
   );
 }
@@ -165,6 +173,7 @@ class MemberListTemplate extends React.Component {
             title="ProdHacks Committee"
             people={PRODHACKS}
             members={members}
+            gridClass="exec-grid-five"
           />
 
           <div className="pt-1 mt-5">
